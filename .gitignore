@@ -1,0 +1,14 @@
+# Fichier d'environnement
+.env
+.env.local
+
+# Dossiers temporaires et de cache
+/vendor/
+/node_modules/
+/storage/
+/bootstrap/cache/
+
+# Fichiers système
+.DS_Store
+.idea/
+.vscode/
