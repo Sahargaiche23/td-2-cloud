@@ -7,5 +7,3 @@ JavaScript est un langage de programmation qui permet de rendre les pages web in
 Les variables en JavaScript peuvent être déclarées avec var, let ou const.
 
 Les fonctions sont des blocs de code réutilisables qui effectuent une tâche spécifique.
-
-Contenu final du guide JavaScript.
