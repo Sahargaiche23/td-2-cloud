@@ -1,0 +1,39 @@
+#cloud-config
+# Script cloud-init pour Azure VM
+# Installation automatisée de Docker sur Ubuntu
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - gnupg
+  - lsb-release
+  - git
+
+runcmd:
+  # Ajouter la clé GPG officielle de Docker
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+  
+  # Ajouter le dépôt Docker
+  - echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+  
+  # Installer Docker Engine et Docker Compose
+  - apt-get update
+  - apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+  
+  # Démarrer et activer Docker
+  - systemctl start docker
+  - systemctl enable docker
+  
+  # Ajouter l'utilisateur azureuser au groupe docker
+  - usermod -aG docker azureuser
+  
+  # Créer le répertoire pour l'application
+  - mkdir -p /home/azureuser/blog-php
+  - chown azureuser:azureuser /home/azureuser/blog-php
+
+# Message final
+final_message: "Docker installé avec succès! VM prête pour le déploiement."

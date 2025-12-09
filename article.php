@@ -1,7 +1,6 @@
 <?php
 include 'includes/header.php';
 include 'includes/db.php';
-
 // Vérifie si un ID est passé dans l'URL
 if (isset($_GET['id'])) {
     $id = intval($_GET['id']); // Sécurité : convertir en entier

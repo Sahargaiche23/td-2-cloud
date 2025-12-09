@@ -1,0 +1,60 @@
+# Docker Compose pour Blog PHP + MySQL
+# Utilisation: docker-compose up -d
+
+version: '3.8'
+
+services:
+  # Service PHP/Apache (Frontend)
+  php-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blog-php-app
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=mysql-db
+      - DB_USER=bloguser
+      - DB_PASS=blogpassword
+      - DB_NAME=blogdb
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    networks:
+      - blog-network
+    restart: unless-stopped
+
+  # Service MySQL (Base de données)
+  mysql-db:
+    image: mysql:8.0
+    container_name: blog-mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: blogdb
+      MYSQL_USER: bloguser
+      MYSQL_PASSWORD: blogpassword
+    # Port non exposé sur l'hôte (MySQL accessible uniquement via le réseau Docker)
+    # ports:
+    #   - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - blog-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+# Réseau Docker pour la communication inter-conteneurs
+networks:
+  blog-network:
+    driver: bridge
+    name: blog-network
+
+# Volume persistant pour les données MySQL
+volumes:
+  mysql-data:
+    driver: local

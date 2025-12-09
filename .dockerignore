@@ -1,0 +1,31 @@
+# Fichiers à exclure du build Docker
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+*.txt
+
+# Fichiers d'environnement locaux
+.env
+.env.local
+.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Cloud-init (pas nécessaire dans l'image)
+cloud-init.yaml
+
+# Docker files (éviter la récursion)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Fichiers temporaires
+*.log
+*.tmp
+.DS_Store
